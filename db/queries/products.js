@@ -17,8 +17,18 @@ export async function getProductById(id) {
         SELECT * 
         FROM products 
         WHERE id = $1
-        RETURNING *
     `;
-  const { rows: product } = await db.query(sql, [id]);
+  const {
+    rows: [product],
+  } = await db.query(sql, [id]);
+  return product;
+}
+
+export async function getProducts() {
+  const sql = `
+    SELECT *
+    FROM products
+  `;
+  const { rows: product } = await db.query(sql);
   return product;
 }
