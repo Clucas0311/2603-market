@@ -1,6 +1,6 @@
 import db from "#db/client";
 
-export async function createOrder(date, note, userID) {
+export async function createOrder(date, note, userId) {
   const sql = `
         INSERT INTO orders
             (date, note, user_id)
@@ -8,7 +8,9 @@ export async function createOrder(date, note, userID) {
             ($1, $2, $3)
         RETURNING *
     `;
-  const { rows: order } = await db.query(sql, [date, note, userID]);
+  const {
+    rows: [order],
+  } = await db.query(sql, [date, note, userId]);
   return order;
 }
 
@@ -19,6 +21,8 @@ export async function getOrderById(id) {
         WHERE id = $1
         RETURNING *
     `;
-  const { rows: order } = await db.query(sql, [id]);
+  const {
+    rows: [order],
+  } = await db.query(sql, [id]);
   return order;
 }

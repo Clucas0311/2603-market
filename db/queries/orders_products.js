@@ -8,10 +8,8 @@ export async function createOrdersProducts(orderId, productId, quantity) {
             ($1, $2, $3)
         RETURNING *
     `;
-  const { rows: ordersProducts } = await db.query(sql, [
-    orderId,
-    productId,
-    quantity,
-  ]);
+  const {
+    rows: [ordersProducts],
+  } = await db.query(sql, [orderId, productId, quantity]);
   return ordersProducts;
 }

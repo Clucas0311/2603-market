@@ -6,10 +6,12 @@ export async function createUser(username, password) {
             (username, password)
         VALUES 
             ($1, $2)
-        RETURNING username
+        RETURNING id, username
     `;
 
-  const { rows: user } = await db.query(sql, [username, password]);
+  const {
+    rows: [user],
+  } = await db.query(sql, [username, password]);
   return user;
 }
 
