@@ -1,0 +1,24 @@
+import db from "#db/client";
+
+export async function createOrder(date, note, userID) {
+  const sql = `
+        INSERT INTO orders
+            (date, note, user_id)
+        VALUES 
+            ($1, $2, $3)
+        RETURNING *
+    `;
+  const { rows: order } = await db.query(sql, [date, note, userID]);
+  return order;
+}
+
+export async function getOrderById(id) {
+  const sql = `
+        SELECT * 
+        FROM orders
+        WHERE id = $1
+        RETURNING *
+    `;
+  const { rows: order } = await db.query(sql, [id]);
+  return order;
+}
