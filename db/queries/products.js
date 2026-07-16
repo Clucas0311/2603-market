@@ -1,10 +1,24 @@
 import db from "#db/client";
 
+export async function createProduct(product) {
+  const sql = `
+    INSERT INTO products(title, description, price)
+    VALUES($1, $2, $3)
+    RETURNING *;
+  `;
+
+  const {
+    rows: [newProduct],
+  } = await db.query(sql, [product.title, product.description, product.price]);
+
+  return newProduct;
+}
+
 export async function getProducts() {
   const sql = `
     SELECT *
     FROM products
-    ORDER BY id
+    ORDER BY id;
   `;
 
   const { rows: products } = await db.query(sql);
@@ -16,7 +30,7 @@ export async function getProductById(id) {
   const sql = `
     SELECT *
     FROM products
-    WHERE id = $1
+    WHERE id = $1;
   `;
 
   const {
@@ -31,11 +45,10 @@ export async function getOrdersByProductAndUser(productId, userId) {
     SELECT orders.*
     FROM orders
     JOIN orders_products
-      ON orders_products.order_id = orders.id
-    WHERE
-      orders_products.product_id = $1
+      ON orders.id = orders_products.order_id
+    WHERE orders_products.product_id = $1
       AND orders.user_id = $2
-    ORDER BY orders.id
+    ORDER BY orders.id;
   `;
 
   const { rows: orders } = await db.query(sql, [productId, userId]);
