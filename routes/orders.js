@@ -3,6 +3,7 @@ const router = express.Router();
 export default router;
 
 import { createOrder, getOrders, getOrderById } from "#db/queries/orders";
+import { changeQuantityToOrder } from "#db/queries/orders_products";
 import requireUser from "#middleware/requireUser";
 import requireBody from "#middleware/requireBody";
 
@@ -18,6 +19,26 @@ router.post("/", requireBody(["date"]), async (req, res) => {
     console.error(error);
   }
 });
+
+router.post(
+  "/:id/products",
+  requireBody(["productId", "quantity"]),
+  async (req, res, next) => {
+    try {
+      const { productId, quantity } = req.body;
+      const { id: orderId } = req.params;
+
+      const changeQuantity = await changeQuantityToOrder(
+        orderId,
+        productId,
+        quantity,
+      );
+      res.status(201).send(changeQuantity);
+    } catch (error) {
+      next(error);
+    }
+  },
+);
 
 router.get("/", async (req, res) => {
   try {

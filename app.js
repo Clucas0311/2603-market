@@ -22,10 +22,14 @@ app.use((err, req, res, next) => {
     return res.status(400).send(err.message);
   }
 
+  if (err.code === "23503") {
+    return res.status(400).send(err.message);
+  }
+
   next(err);
 });
 
 app.use((err, req, res, next) => {
-  console.error(error);
+  console.error(err);
   res.status(500).send("Something went wrong.");
 });
