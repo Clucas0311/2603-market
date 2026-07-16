@@ -19,10 +19,19 @@ export async function getOrderById(id) {
         SELECT * 
         FROM orders
         WHERE id = $1
-        RETURNING *
     `;
   const {
     rows: [order],
   } = await db.query(sql, [id]);
   return order;
+}
+
+export async function getOrders(userId) {
+  const sql = `
+    SELECT * 
+    FROM orders
+    WHERE user_id = $1
+  `;
+  const { rows } = await db.query(sql, [userId]);
+  return rows;
 }

@@ -18,13 +18,14 @@ export async function createUser(username, password) {
 
 export async function getUserById(id) {
   const sql = `
-        SELECT username 
+        SELECT *
         FROM users
-        WHERE id = $1
-        RETURNING *
+        WHERE id = ($1)
     `;
 
-  const { rows: user } = await db.query(sql, [id]);
+  const {
+    rows: [user],
+  } = await db.query(sql, [id]);
   return user;
 }
 
