@@ -1,8 +1,8 @@
 import express from "express";
 import {
+  getOrdersByProductAndUser,
   getProductById,
   getProducts,
-  getOrdersByProductAndUser,
 } from "#db/queries/products";
 import requireUser from "#middleware/requireUser";
 
@@ -22,9 +22,7 @@ router.get(
   "/:id/orders",
   async (req, res, next) => {
     try {
-      const { id } = req.params;
-
-      const product = await getProductById(id);
+      const product = await getProductById(req.params.id);
 
       if (!product) {
         return res.status(404).send("Product not found.");
@@ -38,9 +36,10 @@ router.get(
   requireUser,
   async (req, res, next) => {
     try {
-      const { id } = req.params;
-
-      const orders = await getOrdersByProductAndUser(id, req.user.id);
+      const orders = await getOrdersByProductAndUser(
+        req.params.id,
+        req.user.id,
+      );
 
       res.send(orders);
     } catch (error) {
@@ -51,9 +50,7 @@ router.get(
 
 router.get("/:id", async (req, res, next) => {
   try {
-    const { id } = req.params;
-
-    const product = await getProductById(id);
+    const product = await getProductById(req.params.id);
 
     if (!product) {
       return res.status(404).send("Product not found.");

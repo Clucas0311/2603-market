@@ -36,8 +36,7 @@ export async function getOrdersByUserId(userId) {
   const sql = `
     SELECT *
     FROM orders
-    WHERE user_id = $1
-    ORDER BY id;
+    WHERE user_id = $1;
   `;
 
   const { rows: orders } = await db.query(sql, [userId]);
@@ -65,8 +64,7 @@ export async function getProductsByOrderId(orderId) {
     FROM products
     JOIN orders_products
       ON products.id = orders_products.product_id
-    WHERE orders_products.order_id = $1
-    ORDER BY products.id;
+    WHERE orders_products.order_id = $1;
   `;
 
   const { rows: products } = await db.query(sql, [orderId]);

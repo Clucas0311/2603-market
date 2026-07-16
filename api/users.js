@@ -1,5 +1,6 @@
+import bcrypt from "bcrypt";
 import express from "express";
-import { createUser } from "#db/queries/users";
+import { createUser, getUserByUsername } from "#db/queries/users";
 import requireBody from "#middleware/requireBody";
 import { createToken } from "#utils/jwt";
 
@@ -17,6 +18,37 @@ router.post(
       });
 
       res.status(201).send(token);
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+
+router.post(
+  "/login",
+  requireBody(["username", "password"]),
+  async (req, res, next) => {
+    try {
+      const user = await getUserByUsername(req.body.username);
+
+      if (!user) {
+        return res.status(401).send("Invalid username or password.");
+      }
+
+      const passwordMatches = await bcrypt.compare(
+        req.body.password,
+        user.password,
+      );
+
+      if (!passwordMatches) {
+        return res.status(401).send("Invalid username or password.");
+      }
+
+      const token = createToken({
+        id: user.id,
+      });
+
+      res.send(token);
     } catch (error) {
       next(error);
     }

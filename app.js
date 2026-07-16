@@ -1,8 +1,8 @@
 import express from "express";
-import getUserFromToken from "#middleware/getUserFromToken";
-import usersRouter from "#api/users";
-import productsRouter from "#api/products";
 import ordersRouter from "#api/orders";
+import productsRouter from "#api/products";
+import usersRouter from "#api/users";
+import getUserFromToken from "#middleware/getUserFromToken";
 
 const app = express();
 
