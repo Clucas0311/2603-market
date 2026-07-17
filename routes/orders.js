@@ -4,6 +4,7 @@ export default router;
 
 import { createOrder, getOrders, getOrderById } from "#db/queries/orders";
 import { changeQuantityToOrder } from "#db/queries/orders_products";
+import { getProductsByOrderId } from "#db/queries/products";
 import requireUser from "#middleware/requireUser";
 import requireBody from "#middleware/requireBody";
 
@@ -65,5 +66,15 @@ router.get("/:id", async (req, res) => {
     res.status(200).send(orderById);
   } catch (error) {
     console.error("ERROR FETCHING ORDER BY ID", error);
+  }
+});
+
+router.get("/:id/products", async (req, res) => {
+  try {
+    const { id } = req.params;
+    const products = await getProductsByOrderId(id);
+    res.status(200).send(products);
+  } catch (error) {
+    console.error("THERE WAS AN ERROR GETTING PRODUCTS FROM ORDER ID", error);
   }
 });

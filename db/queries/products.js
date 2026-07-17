@@ -32,3 +32,24 @@ export async function getProducts() {
   const { rows: product } = await db.query(sql);
   return product;
 }
+export async function getProductsByOrderId(orderId) {
+  const sql = `
+    SELECT products.*
+    FROM orders_products
+    JOIN products ON orders_products.product_id = products.id
+    WHERE orders_products.order_id = $1
+  `;
+  const { rows: products } = await db.query(sql, [orderId]);
+  return products;
+}
+
+export async function getOrdersThatIncludeProduct(productId) {
+  const sql = `
+    SELECT orders.*
+    FROM orders_products
+    JOIN orders on orders_products.order_id = orders.id
+    WHERE orders_products.product_id = $1
+  `;
+  const { rows: orders } = await db.query(sql, [productId]);
+  return orders;
+}
