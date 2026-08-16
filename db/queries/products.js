@@ -1,0 +1,19 @@
+import db from "#db/client";
+
+export function createProducts(title, description, price){
+    const sql =`
+INSERT INTO products
+    (title, description, price)
+VALUES
+($1, $2, $3)
+RETURNING
+ `;
+ const result = await db.query(sql, [title, description, price]);
+ return products;
+}
+
+export async function getProducts() {
+    const sql = 'SELECT * FROM products';
+    const { rows: products} = await db.query(sql);
+    return products;
+}
